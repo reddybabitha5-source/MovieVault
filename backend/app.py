@@ -42,6 +42,7 @@ def home():
 # USER REGISTER API
 # =====================================
 
+
 @app.route("/register", methods=["POST"])
 def register():
     data = request.get_json() or {}
@@ -79,26 +80,25 @@ def register():
             "message": "Registration successful!"
         }), 201
 
-    except mysql.connector.errors.IntegrityError as e:
-    conn.rollback()
-    app.logger.exception("Registration constraint error")
+    except mysql.connector.errors.IntegrityError:
+        conn.rollback()
+        app.logger.exception("Registration constraint error")
 
-    return jsonify({
-        "error": "Email or username already exists"
-    }), 409
+        return jsonify({
+            "error": "Email or username already exists"
+        }), 409
 
-except Exception as e:
-    conn.rollback()
-    app.logger.exception("Registration database error")
+    except Exception:
+        conn.rollback()
+        app.logger.exception("Registration database error")
 
-    return jsonify({
-        "error": "Registration failed due to a server error"
-    }), 500
+        return jsonify({
+            "error": "Registration failed due to a server error"
+        }), 500
 
     finally:
         cursor.close()
         conn.close()
-
 
 # =====================================
 # USER LOGIN API

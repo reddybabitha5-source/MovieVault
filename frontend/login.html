@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieVault | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #050b1d, #101d3c, #050b1d);
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            width: 850px;
+            max-width: 100%;
+            display: flex;
+            background: #0b142b;
+            border: 1px solid #26385f;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .left-side {
+            width: 40%;
+            padding: 50px 30px;
+            background: #08132d;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .logo span {
+            color: #ffc107;
+        }
+
+        .tagline {
+            color: #c4cce0;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .movie-icon {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        .left-side h3 {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        .left-side p {
+            color: #c4cce0;
+            line-height: 1.6;
+        }
+
+        .right-side {
+            width: 60%;
+            padding: 45px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tabs button {
+            width: 50%;
+            padding: 13px;
+            border: 1px solid #26385f;
+            border-radius: 10px;
+            background: #14213d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .tabs button.active {
+            background: #ffc107;
+            color: #10172a;
+            font-weight: bold;
+            border-color: #ffc107;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab6d1;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d9e0f0;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #101d38;
+            border: 1px solid #34466d;
+            border-radius: 9px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #ffc107;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: #ffc107;
+            color: #10172a;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #ffda50;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #aab6d1;
+            font-size: 14px;
+        }
+
+        .switch-text span {
+            color: #ffc107;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            color: #ffc107;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-side,
+            .right-side {
+                width: 100%;
+            }
+
+            .left-side {
+                padding: 30px 20px;
+            }
+
+            .movie-icon {
+                font-size: 45px;
+            }
+
+            .right-side {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left-side">
+            <div class="movie-icon">🎬</div>
+
+            <div class="logo">
+                Movie<span>Vault</span>
+            </div>
+
+            <p class="tagline">Save Now. Watch Later.</p>
+
+            <h3>Your Movie Universe</h3>
+<p>
+Your Movies,Your World 🌎🎬
+<br>
+Your Next Movie Awaits 🍿✨
+<br>
+One Vault,Endless Movies 🎥🌟
+<br>
+</p>
+        </div>
+
+        <div class="right-side">
+
+            <div class="tabs">
+                <button id="loginTab" class="active"
+                    onclick="showLogin()">Login</button>
+
+                <button id="registerTab"
+                    onclick="showRegister()">Register</button>
+            </div>
+
+            <form id="loginForm">
+                <h2>Welcome Back!</h2>
+
+                <p class="subtitle">
+                    Login to continue your MovieVault journey 🍿
+                </p>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword"
+                        placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Login →
+                </button>
+
+                <p class="switch-text">
+                    New here?
+                    <span onclick="showRegister()">Create Account</span>
+                </p>
+            </form>
+
+            <form id="registerForm" style="display: none;">
+                <h2>Create Account</h2>
+
+                <p class="subtitle">
+                    Start your personal movie collection 🎥
+                </p>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="registerEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Create Password</label>
+                    <input type="password" id="registerPassword"
+                        placeholder="Create a password"
+                        minlength="8" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Register →
+                </button>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <span onclick="showLogin()">Login</span>
+                </p>
+            </form>
+
+            <p id="message" class="message"></p>
+
+        </div>
+    </div>
+
+    
+<script>
+    const API_URL = "http://127.0.0.1:5000";
+
+    // SHOW LOGIN FORM
+    function showLogin() {
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
+
+        document.getElementById("loginTab").classList.add("active");
+        document.getElementById("registerTab").classList.remove("active");
+
+        document.getElementById("message").textContent = "";
+    }
+
+    // SHOW REGISTER FORM
+    function showRegister() {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+
+        document.getElementById("registerTab").classList.add("active");
+        document.getElementById("loginTab").classList.remove("active");
+
+        document.getElementById("message").textContent = "";
+    }
+
+    // REGISTER USER
+    document.getElementById("registerForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
+
+        const message = document.getElementById("message");
+
+        try {
+            const response = await fetch(API_URL + "/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                message.textContent = "Registration successful! Please login.";
+                showLogin();
+                message.textContent = "Registration successful! Please login.";
+            } else {
+                message.textContent = result.error;
+            }
+
+        } catch (error) {
+            message.textContent = "Cannot connect to backend. Start Flask first.";
+        }
+    });
+
+    // LOGIN USER
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        const message = document.getElementById("message");
+
+        try {
+            const response = await fetch(API_URL + "/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem("user_id", result.user_id);
+                localStorage.setItem("user_email", result.email);
+                localStorage.setItem("access_token", result.access_token);
+
+window.location.href = "index.html";
+            } else {
+                message.textContent = result.error;
+            }
+
+        } catch (error) {
+            message.textContent = "Cannot connect to backend. Start Flask first.";
+        }
+    });
+</script>
+</body>
+</html>

@@ -79,22 +79,22 @@ function showPopup(message, isConfirm = false) {
             box.appendChild(noButton);
 
         } else {
-    let okButton = createButton("OK");
-    let cancelButton = createButton("Cancel");
+            let okButton = createButton("OK");
+            let cancelButton = createButton("Cancel");
 
-    okButton.onclick = function() {
-        overlay.remove();
-        resolve(true);
-    };
+            okButton.onclick = function() {
+                overlay.remove();
+                resolve(true);
+            };
 
-    cancelButton.onclick = function() {
-        overlay.remove();
-        resolve(false);
-    };
+            cancelButton.onclick = function() {
+                overlay.remove();
+                resolve(false);
+            };
 
-    box.appendChild(okButton);
-    box.appendChild(cancelButton);
-}
+            box.appendChild(okButton);
+            box.appendChild(cancelButton);
+        }
 
         overlay.appendChild(box);
         document.body.appendChild(overlay);
@@ -123,10 +123,19 @@ function formatDate(date) {
 // =====================================
 // 1. FLASK BACKEND URLS
 // =====================================
+
 const API_BASE_URL = "https://movievault-backend-rf2y.onrender.com";
 
 const API_URL = `${API_BASE_URL}/movies`;
 const THEATRE_API_URL = `${API_BASE_URL}/theatre`;
+
+const TOKEN = localStorage.getItem("access_token");
+
+const AUTH_HEADERS = {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${TOKEN}`
+};
+
 let movies = [];
 let theatreMovies = [];
 
@@ -137,7 +146,10 @@ let theatreMovies = [];
 
 async function loadMovies() {
     try {
-        const response = await fetch(API_URL);
+        const response = await fetch(API_URL, {
+            method: "GET",
+            headers: AUTH_HEADERS
+        });
 
         if (!response.ok) {
             throw new Error("Failed to load movies");
@@ -175,9 +187,7 @@ async function addMovie() {
     try {
         const response = await fetch(API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: AUTH_HEADERS,
             body: JSON.stringify({
                 name: movieName,
                 genre: genre
@@ -293,7 +303,8 @@ function displayMovies() {
 async function completeMovie(id) {
     try {
         const response = await fetch(API_URL + "/" + id, {
-            method: "PUT"
+            method: "PUT",
+            headers: AUTH_HEADERS
         });
 
         const result = await response.json();
@@ -330,7 +341,8 @@ async function deleteMovie(id) {
 
     try {
         const response = await fetch(API_URL + "/" + id, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: AUTH_HEADERS
         });
 
         const result = await response.json();
@@ -458,9 +470,7 @@ async function addTheatreMovie() {
     try {
         const response = await fetch(THEATRE_API_URL, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: AUTH_HEADERS,
             body: JSON.stringify({
                 movie_name: movieName,
                 planned_date: plannedDate
@@ -494,7 +504,10 @@ async function addTheatreMovie() {
 
 async function loadTheatreMovies() {
     try {
-        const response = await fetch(THEATRE_API_URL);
+        const response = await fetch(THEATRE_API_URL, {
+            method: "GET",
+            headers: AUTH_HEADERS
+        });
 
         if (!response.ok) {
             throw new Error("Failed to load Theatre movies");
@@ -637,7 +650,8 @@ async function theatreMovieAction(id, action) {
         const response = await fetch(
             THEATRE_API_URL + "/" + id + "/" + action,
             {
-                method: "PUT"
+                method: "PUT",
+                headers: AUTH_HEADERS
             }
         );
 
@@ -681,7 +695,8 @@ async function deleteTheatreMovie(id) {
         const response = await fetch(
             THEATRE_API_URL + "/" + id,
             {
-                method: "DELETE"
+                method: "DELETE",
+                headers: AUTH_HEADERS
             }
         );
 

@@ -123,11 +123,10 @@ function formatDate(date) {
 // =====================================
 // 1. FLASK BACKEND URLS
 // =====================================
-const API_BASE_URL = "YOUR_RENDER_BACKEND_URL";
+const API_BASE_URL = "https://movievault-backend-rf2y.onrender.com";
 
 const API_URL = `${API_BASE_URL}/movies`;
 const THEATRE_API_URL = `${API_BASE_URL}/theatre`;
-
 let movies = [];
 let theatreMovies = [];
 

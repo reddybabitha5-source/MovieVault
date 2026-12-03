@@ -1,4 +1,3 @@
-
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask import Flask, jsonify, request
 from flask_cors import CORS
@@ -10,11 +9,13 @@ from flask_jwt_extended import (
 )
 from db import get_connection
 import os
+import mysql.connector
 
 app = Flask(__name__)
 CORS(app)
 
-# =====================================
+# ====================
+=================
 # JWT CONFIGURATION
 # =====================================
 
@@ -78,12 +79,21 @@ def register():
             "message": "Registration successful!"
         }), 201
 
-    except Exception:
-        conn.rollback()
+    except mysql.connector.errors.IntegrityError as e:
+    conn.rollback()
+    app.logger.exception("Registration constraint error")
 
-        return jsonify({
-            "error": "Email already registered or registration failed"
-        }), 409
+    return jsonify({
+        "error": "Email or username already exists"
+    }), 409
+
+except Exception as e:
+    conn.rollback()
+    app.logger.exception("Registration database error")
+
+    return jsonify({
+        "error": "Registration failed due to a server error"
+    }), 500
 
     finally:
         cursor.close()

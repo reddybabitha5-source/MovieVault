@@ -1,0 +1,2463 @@
+
+/* =====================================
+   MOVIEVAULT - BLUE & LIGHT THEME
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   1. COLOR VARIABLES
+===================================== */
+
+:root {
+    --blue: #183b66;
+    --dark-blue: #102844;
+    --light-blue: #e8f0f8;
+    --cream: #f7f5ed;
+    --white: #ffffff;
+    --text: #26374a;
+    --muted: #6b7785;
+    --border: #d7e0e9;
+}
+
+/* =====================================
+   2. RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background: var(--dark-blue);
+    color: var(--text);
+    padding: 30px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   3. MAIN CONTAINER
+===================================== */
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =====================================
+   4. HEADER
+===================================== */
+
+.header {
+    text-align: center;
+    color: var(--white);
+    padding: 40px 20px;
+    margin-bottom: 30px;
+}
+
+.header-decoration {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--light-blue);
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.header h1 span {
+    color: #c9dff3;
+}
+
+.header h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #d1dfed;
+}
+
+/* =====================================
+   5. COMMON SECTION DESIGN
+===================================== */
+
+section {
+    background: var(--cream);
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+section h2 {
+    color: var(--blue);
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+section h3 {
+    color: var(--blue);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+section p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* =====================================
+   6. SEARCH AND GENRE FILTER
+===================================== */
+
+.discovery-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.discovery-section section {
+    margin-bottom: 0;
+}
+
+.search-section h2::before,
+.genre-section h2::before {
+    content: "🎬 ";
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(24, 59, 102, 0.10);
+}
+
+/* =====================================
+   7. ADD MOVIE SECTION
+===================================== */
+
+.add-section {
+    background: var(--cream);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.add-movie-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 15px;
+    align-items: center;
+}
+
+/* =====================================
+   8. BUTTONS
+===================================== */
+
+button {
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: var(--dark-blue);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* =====================================
+   9. SUMMARY CARDS
+===================================== */
+
+/* =====================================
+   MOVIEVAULT - ELEGANT SUMMARY CARDS
+===================================== */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.summary .card {
+    background: linear-gradient(135deg, #102844, #183b66);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #31577c;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 190px;
+    box-shadow: 0 8px 22px rgba(16, 40, 68, 0.15);
+    transition: 0.3s ease;
+}
+
+.summary .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(16, 40, 68, 0.25);
+}
+
+.ticket-stub {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #c5d9ef !important;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.ticket-info {
+    text-align: right;
+    color: white !important;
+}
+
+.ticket-info h2 {
+    font-size: 48px;
+    color: white !important;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.ticket-info p {
+    font-size: 20px;
+    font-weight: 600;
+    color: white !important;
+    margin-bottom: 8px;
+}
+
+.ticket-info small {
+    font-size: 12px;
+    color: #c5d9ef !important;
+}
+
+.ticket-symbol {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   10. MOVIE LIST SECTIONS
+===================================== */
+
+.movie-section,
+.pending-section,
+.completed-section,
+.theatre-section,
+.theatre-missed-section,
+.watched-theatre-section {
+    background: var(--cream);
+}
+
+details summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 20px;
+    list-style: none;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details summary::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 24px;
+    color: var(--blue);
+}
+
+details[open] summary::after {
+    content: "−";
+}
+
+.list-icon {
+    background: var(--blue);
+    color: var(--white);
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.list-caption {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-left: auto;
+}
+
+/* =====================================
+   11. MOVIE ITEMS
+===================================== */
+
+ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+ul li {
+    background: var(--light-blue);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+/* Movie list buttons */
+
+.movie-section li button,
+.pending-section li button,
+.completed-section li button {
+    margin: 5px;
+}
+
+/* =====================================
+   12. THEATRE SECTION
+===================================== */
+
+.theatre-section {
+    background: var(--cream);
+}
+
+/* Theatre form */
+
+.theatre-section form,
+.theatre-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 15px;
+    margin: 25px 0;
+    align-items: center;
+}
+
+/* Theatre subsection headings */
+
+.theatre-section h3,
+.theatre-missed-section h2,
+.watched-theatre-section h2 {
+    color: var(--blue);
+}
+
+/* Theatre lists */
+
+.theatre-section ul li,
+.theatre-missed-section ul li,
+.watched-theatre-section ul li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: var(--light-blue);
+    border-left: 4px solid var(--blue);
+}
+
+/* Theatre buttons */
+
+.theatre-section ul li button,
+.theatre-missed-section ul li button,
+.watched-theatre-section ul li button {
+    margin: 0;
+    padding: 10px 18px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 7px;
+}
+
+.theatre-section ul li button:hover,
+.theatre-missed-section ul li button:hover,
+.watched-theatre-section ul li button:hover {
+    background: var(--dark-blue);
+}
+
+/* =====================================
+   13. SEARCH NOT FOUND
+===================================== */
+
+#noResults {
+    display: none;
+    color: var(--blue);
+    background: var(--light-blue);
+    padding: 15px;
+    border-radius: 7px;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* =====================================
+   14. FOOTER
+===================================== */
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    display: block;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    background: #102844;
+    padding: 35px 20px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+.footer h2 {
+    color: #ffffff;
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #e8f0f8;
+    font-size: 15px;
+    margin: 0;
+}
+
+.footer-line {
+    width: 60px;
+    height: 2px;
+    background: #e8f0f8;
+    margin: 15px auto;
+}
+/* =====================================
+   15. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .discovery-section {
+        grid-template-columns: 1fr;
+    }
+
+    .add-movie-form {
+        grid-template-columns: 1fr;
+    }
+
+    .theatre-section form,
+    .theatre-form {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 25px 10px;
+    }
+
+    .header h1 {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 22px;
+    }
+
+    details summary {
+        font-size: 17px;
+        flex-wrap: wrap;
+    }
+
+    .list-caption {
+        display: none;
+    }
+
+    ul li {
+        padding: 14px;
+    }
+
+    .theatre-section ul li,
+    .theatre-missed-section ul li,
+    .watched-theatre-section ul li {
+        gap: 10px;
+    }
+
+    .theatre-section ul li button,
+    .theatre-missed-section ul li button,
+    .watched-theatre-section ul li button {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.section-heading span {
+    margin-left: auto;
+    font-size: 20px;
+}
+/* Dropdown Arrow Alignment */
+
+.movie-section summary {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 12px;
+}
+
+.dropdown-arrow {
+    margin-left: auto;
+    font-size: 20px;
+    color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.movie-section details[open] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+
+.dropdown-arrow {
+    color: inherit;
+}
+/* =====================================
+   MOVIE CARDS - CLEANER DESIGN
+===================================== */
+
+ul li {
+    background: var(--light-blue);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 15px;
+    color: var(--text);
+    box-shadow: 0 3px 8px rgba(16, 40, 68, 0.06);
+    transition: box-shadow 0.2s ease;
+}
+
+ul li:hover {
+    box-shadow: 0 5px 12px rgba(16, 40, 68, 0.12);
+}
+
+/* Movie card buttons */
+
+.movie-section li button {
+    margin: 6px 5px 0 0;
+    min-width: 90px;
+}
+
+/* Better spacing inside movie lists */
+
+.movie-section ul {
+    margin-top: 25px;
+}
+
+/* Movie section spacing */
+
+.movie-section details[open] {
+    padding-bottom: 5px;
+}
+/* =====================================
+   MOVIE CARD BUTTON ALIGNMENT
+===================================== */
+
+.movie-section ul li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.movie-section ul li button {
+    margin: 0;
+    min-width: 100px;
+}
+
+/* Button spacing on smaller screens */
+
+@media (max-width: 550px) {
+    .movie-section ul li button {
+        min-width: 85px;
+        padding: 10px 12px;
+    }
+}
+/* =====================================
+   MOVIE DROPDOWN HEADING POLISH
+===================================== */
+
+.movie-section details summary {
+    padding: 8px 5px;
+    border-radius: 8px;
+    gap: 15px;
+    font-weight: 700;
+}
+
+.movie-section details summary:hover {
+    background: var(--light-blue);
+}
+
+.list-icon {
+    flex-shrink: 0;
+}
+
+.list-caption {
+    white-space: nowrap;
+}
+/* =====================================
+   THEATRE MOVIE CARD POLISH
+===================================== */
+
+.theatre-section ul li,
+.theatre-missed-section ul li,
+.watched-theatre-section ul li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    border-radius: 10px;
+}
+
+/* Movie name and date */
+
+.theatre-section ul li span,
+.theatre-missed-section ul li span,
+.watched-theatre-section ul li span {
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Theatre action buttons */
+
+.theatre-section ul li button,
+.theatre-missed-section ul li button,
+.watched-theatre-section ul li button {
+    min-width: 100px;
+    margin-left: auto;
+}
+
+/* Responsive theatre cards */
+
+@media (max-width: 650px) {
+    .theatre-section ul li,
+    .theatre-missed-section ul li,
+    .watched-theatre-section ul li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .theatre-section ul li button,
+    .theatre-missed-section ul li button,
+    .watched-theatre-section ul li button {
+        margin-left: 0;
+    }
+}
+/* =====================================
+   SEARCH AND GENRE FILTER POLISH
+===================================== */
+
+.discovery-section {
+    gap: 28px;
+}
+
+.search-section,
+.genre-section {
+    padding: 5px;
+}
+
+.search-section h2,
+.genre-section h2 {
+    margin-bottom: 18px;
+}
+
+.search-section input,
+.genre-section select {
+    height: 50px;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 15px;
+}
+
+.search-section input:focus,
+.genre-section select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(24, 59, 102, 0.12);
+}
+
+@media (max-width: 850px) {
+    .discovery-section {
+        gap: 20px;
+    }
+}
+/* =====================================
+   ADD MOVIE FORM POLISH
+===================================== */
+
+.add-movie-form {
+    gap: 18px;
+    align-items: stretch;
+}
+
+.add-movie-form input,
+.add-movie-form select {
+    height: 48px;
+}
+
+.add-movie-form button {
+    min-width: 150px;
+    height: 48px;
+    white-space: nowrap;
+    padding: 12px 22px;
+}
+
+.add-section .section-heading {
+    margin-bottom: 25px;
+}
+
+@media (max-width: 850px) {
+    .add-movie-form button {
+        width: 100%;
+    }
+}
+/* =====================================
+   MOVIEVAULT - ONE ATTRACTIVE FONT
+===================================== */
+
+*,
+*::before,
+*::after {
+    font-family: "Poppins", sans-serif !important;
+}
+
+/* =====================================
+   MOVIEVAULT - SMOOTH HOVER EFFECT
+===================================== */
+
+.movie-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(16, 40, 68, 0.12);
+}
+
+/* =====================================
+   MOVIEVAULT - PREMIUM BUTTON HOVER
+===================================== */
+
+button {
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    background-color: #102844;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(16, 40, 68, 0.18);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+
+/* =====================================
+   MOVIEVAULT - PREMIUM SUMMARY CARDS
+===================================== */
+
+.summary .card {
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #d7e0e9;
+    background: linear-gradient(135deg, #ffffff, #e8f0f8);
+    box-shadow: 0 6px 20px rgba(16, 40, 68, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(16, 40, 68, 0.14);
+}
+
+.ticket-stub {
+    color: #183b66;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.ticket-info h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #183b66;
+    margin-bottom: 8px;
+}
+
+.ticket-info p {
+    font-size: 20px;
+    font-weight: 600;
+    color: #102844;
+}
+
+.ticket-info small {
+    font-size: 13px;
+    color: #6b7785;
+}
+
+/* SUMMARY CARDS - TEXT VISIBILITY FIX */
+
+.summary .card {
+    background: #f7faff !important;
+    color: #102844 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+.summary .card:hover {
+    transform: none !important;
+    animation: none !important;
+}
+
+.summary .ticket-stub span,
+.summary .ticket-info h2,
+.summary .ticket-info p,
+.summary .ticket-info small {
+    color: #102844 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.summary .ticket-info {
+    display: block !important;
+    text-align: right;
+}
+
+.summary .ticket-symbol {
+    display: none !important;
+}
+
+/* SUMMARY CARDS - SAME FONT */
+
+.summary .card,
+.summary .card * {
+    font-family: "Poppins", sans-serif !important;
+}
+
+/* =====================================
+   MOVIEVAULT - PREMIUM HEADER
+===================================== */
+
+.header {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.header-decoration {
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #c5d9ef;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-family: "Poppins", sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.header h1 span {
+    color: #b8d8f5;
+}
+
+.header h3 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #e8f0f8;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 15px;
+    color: #c5d9ef;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 550px) {
+    .header h1 {
+        font-size: 36px;
+    }
+
+    .header-decoration {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+}
+
+/* =====================================
+   MOVIEVAULT - CLEAN MOVIE CARD LAYOUT
+===================================== */
+
+.movie-section ul li,
+.pending-section ul li,
+.completed-section ul li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 20px 24px;
+    margin-bottom: 14px;
+
+    background: #e8f0f8;
+    border: 1px solid #d7e0e9;
+    border-left: 5px solid #183b66;
+    border-radius: 10px;
+
+    color: #102844;
+    font-size: 15px;
+    font-weight: 500;
+
+    box-shadow: 0 3px 8px rgba(16, 40, 68, 0.06);
+}
+
+/* Movie action buttons */
+
+.movie-section ul li button,
+.pending-section ul li button,
+.completed-section ul li button {
+    margin: 0;
+    min-width: 100px;
+    padding: 11px 16px;
+
+    background: #183b66;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* Keep buttons consistent without movement */
+
+.movie-section ul li button:hover,
+.pending-section ul li button:hover,
+.completed-section ul li button:hover {
+    background: #102844;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mobile layout */
+
+@media (max-width: 550px) {
+    .movie-section ul li,
+    .pending-section ul li,
+    .completed-section ul li {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .movie-section ul li button,
+    .pending-section ul li button,
+    .completed-section ul li button {
+        min-width: 85px;
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   ALL DROPDOWNS - STRAIGHT ALIGNMENT
+===================================== */
+
+.movie-section details summary,
+.theatre-missed-section details summary,
+.watched-theatre-section details summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 45px;
+}
+
+.movie-section details summary .list-caption,
+.theatre-missed-section details summary .list-caption,
+.watched-theatre-section details summary .list-caption {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.movie-section details summary .dropdown-arrow,
+.theatre-missed-section details summary .dropdown-arrow,
+.watched-theatre-section details summary .dropdown-arrow {
+    margin-left: 10px;
+    flex-shrink: 0;
+}
+
+/* =====================================
+   MOVIEVAULT - PREMIUM SEARCH BOX
+===================================== */
+
+.search-section input {
+    width: 100%;
+    height: 52px;
+    padding: 15px 18px;
+
+    background: #ffffff;
+    color: #102844;
+
+    border: 1px solid #cbd8e5;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    outline: none;
+    box-shadow: 0 3px 10px rgba(16, 40, 68, 0.05);
+}
+
+.search-section input:focus {
+    border: 1px solid #183b66;
+    box-shadow: 0 0 0 3px rgba(24, 59, 102, 0.10);
+}
+
+.search-section input::placeholder {
+    color: #8996a5;
+    font-size: 14px;
+}
+
+/* =====================================
+   MOVIEVAULT - THEATRE CARD ALIGNMENT
+===================================== */
+
+.theatre-section ul li,
+.theatre-missed-section ul li,
+.watched-theatre-section ul li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px 24px;
+    margin-bottom: 14px;
+
+    background: #e8f0f8;
+    border: 1px solid #d7e0e9;
+    border-left: 5px solid #183b66;
+    border-radius: 10px;
+
+    color: #102844;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Theatre action buttons */
+
+.theatre-section ul li button,
+.theatre-missed-section ul li button,
+.watched-theatre-section ul li button {
+    margin-left: auto;
+    min-width: 100px;
+
+    padding: 11px 16px;
+    background: #183b66;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* No button movement */
+
+.theatre-section ul li button:hover,
+.theatre-missed-section ul li button:hover,
+.watched-theatre-section ul li button:hover {
+    background: #102844;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .theatre-section ul li,
+    .theatre-missed-section ul li,
+    .watched-theatre-section ul li {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .theatre-section ul li button,
+    .theatre-missed-section ul li button,
+    .watched-theatre-section ul li button {
+        margin-left: 0;
+    }
+}
+
+/* =====================================
+   MOVIEVAULT - ADD MOVIE FORM POLISH
+===================================== */
+
+.add-movie-form input,
+.add-movie-form select {
+    height: 52px;
+    padding: 14px 18px;
+    border: 1px solid #d7e0e9;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #102844;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.add-movie-form button {
+    height: 52px;
+    min-width: 150px;
+    padding: 12px 22px;
+    background: #183b66;
+    color: #ffffff;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transform: none;
+    box-shadow: none;
+}
+
+.add-movie-form button:hover {
+    background: #102844;
+    transform: none;
+    box-shadow: none;
+}
+
+.add-movie-form {
+    gap: 18px;
+    align-items: center;
+}
+
+@media (max-width: 850px) {
+    .add-movie-form {
+        grid-template-columns: 1fr;
+    }
+
+    .add-movie-form button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   MOVIEVAULT - PREMIUM FOOTER
+===================================== */
+
+.footer {
+    text-align: center;
+    background: #102844;
+    color: #ffffff;
+    padding: 35px 20px;
+    margin-top: 35px;
+    border: 1px solid #31577c;
+    border-radius: 12px;
+}
+
+.footer h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    font-size: 14px;
+    color: #d1dfed;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.footer-line {
+    width: 55px;
+    height: 2px;
+    background: #c9dff3;
+    margin: 15px auto;
+}
+
+/* Keep Theatre section separate from Add Movie */
+
+.theatre-section {
+    margin-top: 35px;
+    padding: 30px;
+    background: #f7f5ed;
+    border: 1px solid #d7e0e9;
+    border-radius: 18px;
+    display: block;
+    width: 100%;
+    clear: both;
+}
+/* =====================================
+   SEPARATE THEATRE LAYOUT
+===================================== */
+
+.add-section {
+    display: block;
+    margin-bottom: 30px;
+}
+
+.theatre-section {
+    display: block;
+    width: 100%;
+    margin: 30px 0;
+    padding: 30px;
+    background: #f7f5ed;
+    border: 2px solid #d7e0e9;
+    border-radius: 18px;
+    clear: both;
+}
+
+.theatre-list-section {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #d7e0e9;
+}
+
+/* =====================================
+   MOVIEVAULT - FULL SECTION SEPARATION
+===================================== */
+
+/* Keep every section as an independent card */
+
+.add-section,
+.theatre-section,
+.theatre-watchlist-section,
+.theatre-missed-section,
+.watched-theatre-section,
+.pending-section,
+.completed-section {
+    display: block;
+    width: 100%;
+    margin: 30px 0;
+    padding: 30px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    clear: both;
+}
+
+/* Independent dropdown cards */
+
+.theatre-watchlist-section details,
+.theatre-missed-section details,
+.watched-theatre-section details {
+    width: 100%;
+}
+
+/* Dropdown headings aligned in one straight line */
+
+.theatre-watchlist-section summary,
+.theatre-missed-section summary,
+.watched-theatre-section summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 45px;
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 700;
+}
+
+/* Text captions */
+
+.theatre-watchlist-section .list-caption,
+.theatre-missed-section .list-caption,
+.watched-theatre-section .list-caption {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* Dropdown arrow */
+
+.theatre-watchlist-section .dropdown-arrow,
+.theatre-missed-section .dropdown-arrow,
+.watched-theatre-section .dropdown-arrow {
+    margin-left: 10px;
+    flex-shrink: 0;
+    color: var(--blue);
+}
+
+/* Theatre movie rows */
+
+.theatre-watchlist-section ul li,
+.theatre-missed-section ul li,
+.watched-theatre-section ul li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    background: var(--light-blue);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    color: var(--text);
+}
+
+/* Action buttons */
+
+.theatre-watchlist-section ul li button,
+.theatre-missed-section ul li button,
+.watched-theatre-section ul li button {
+    margin-left: auto;
+    min-width: 100px;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 7px;
+    transform: none;
+    box-shadow: none;
+}
+
+/* No movement or animation */
+
+.theatre-watchlist-section *,
+.theatre-missed-section *,
+.watched-theatre-section * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+    .theatre-watchlist-section,
+    .theatre-missed-section,
+    .watched-theatre-section {
+        padding: 20px;
+    }
+
+    .theatre-watchlist-section summary,
+    .theatre-missed-section summary,
+    .watched-theatre-section summary {
+        flex-wrap: wrap;
+    }
+
+    .theatre-watchlist-section ul li,
+    .theatre-missed-section ul li,
+    .watched-theatre-section ul li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .theatre-watchlist-section ul li button,
+    .theatre-missed-section ul li button,
+    .watched-theatre-section ul li button {
+        margin-left: 0;
+    }
+}
+/* =====================================
+   THREE SEPARATE THEATRE CARDS
+===================================== */
+
+.theatre-watchlist-section,
+.theatre-missed-section,
+.watched-theatre-section {
+    display: block;
+    width: 100%;
+    margin: 25px 0;
+    padding: 28px;
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(16, 40, 68, 0.10);
+}
+
+/* Each dropdown gets its own full width */
+
+.theatre-watchlist-section details,
+.theatre-missed-section details,
+.watched-theatre-section details {
+    width: 100%;
+}
+
+/* Dropdown heading */
+
+.theatre-watchlist-section summary,
+.theatre-missed-section summary,
+.watched-theatre-section summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 10px;
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 700;
+    border: none;
+    background: transparent;
+}
+
+/* Keep caption and arrow aligned */
+
+.list-caption {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dropdown-arrow {
+    color: var(--blue);
+    margin-left: 10px;
+}
+
+/* Space inside dropdown */
+
+.theatre-watchlist-section ul,
+.theatre-missed-section ul,
+.watched-theatre-section ul {
+    margin-top: 20px;
+    padding: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .theatre-watchlist-section,
+    .theatre-missed-section,
+    .watched-theatre-section {
+        padding: 15px;
+        margin: 20px 0;
+    }
+
+    .theatre-watchlist-section summary,
+    .theatre-missed-section summary,
+    .watched-theatre-section summary {
+        flex-wrap: wrap;
+    }
+
+    .list-caption {
+        margin-left: 0;
+    }
+}
+/* =====================================
+   MOVIEVAULT - SEPARATE THEATRE LAYOUTS
+===================================== */
+
+/* THE BIG SCREEN - REMINDER FORM ONLY */
+
+.theatre-section {
+    display: block;
+    width: 100%;
+    margin: 30px 0;
+    padding: 30px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(16, 40, 68, 0.10);
+    clear: both;
+}
+
+/* MOVIES TO WATCH IN THEATRE - OWN CARD */
+
+.theatre-watchlist-section {
+    display: block;
+    width: 100%;
+    margin: 30px 0;
+    padding: 28px;
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(16, 40, 68, 0.10);
+    clear: both;
+}
+
+/* THEATRE MISSED MOVIES - OWN CARD */
+
+.theatre-missed-section {
+    display: block;
+    width: 100%;
+    margin: 30px 0;
+    padding: 28px;
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(16, 40, 68, 0.10);
+    clear: both;
+}
+
+/* WATCHED IN THEATRE - OWN CARD */
+
+.watched-theatre-section {
+    display: block;
+    width: 100%;
+    margin: 30px 0;
+    padding: 28px;
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(16, 40, 68, 0.10);
+    clear: both;
+}
+
+/* SEPARATE DROPDOWN HEADINGS */
+
+.theatre-watchlist-section summary,
+.theatre-missed-section summary,
+.watched-theatre-section summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 12px 8px;
+    color: var(--blue);
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+/* DROPDOWN CAPTIONS */
+
+.theatre-watchlist-section .list-caption,
+.theatre-missed-section .list-caption,
+.watched-theatre-section .list-caption {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* DROPDOWN ARROW */
+
+.theatre-watchlist-section .dropdown-arrow,
+.theatre-missed-section .dropdown-arrow,
+.watched-theatre-section .dropdown-arrow {
+    color: var(--blue);
+    flex-shrink: 0;
+}
+
+/* SPACE FOR MOVIE LISTS */
+
+.theatre-watchlist-section ul,
+.theatre-missed-section ul,
+.watched-theatre-section ul {
+    margin-top: 20px;
+    padding: 0;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 650px) {
+    .theatre-section,
+    .theatre-watchlist-section,
+    .theatre-missed-section,
+    .watched-theatre-section {
+        padding: 18px;
+        margin: 20px 0;
+    }
+
+    .theatre-watchlist-section summary,
+    .theatre-missed-section summary,
+    .watched-theatre-section summary {
+        flex-wrap: wrap;
+    }
+
+    .theatre-watchlist-section .list-caption,
+    .theatre-missed-section .list-caption,
+    .watched-theatre-section .list-caption {
+        margin-left: 0;
+    }
+}
+/* =========================================
+   MOVIEVAULT - UNIFORM DROPDOWN DESIGN
+   ALL 5 SECTIONS MATCH
+========================================= */
+
+/* ALL DROPDOWN CARDS */
+
+.pending-section,
+.completed-section,
+.theatre-watchlist-section,
+.theatre-missed-section,
+.watched-theatre-section {
+    width: 100%;
+    display: block;
+    margin: 25px 0;
+    padding: 25px 30px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(16, 40, 68, 0.10);
+    box-sizing: border-box;
+    clear: both;
+}
+
+/* DETAILS */
+
+.pending-section details,
+.completed-section details,
+.theatre-watchlist-section details,
+.theatre-missed-section details,
+.watched-theatre-section details {
+    width: 100%;
+}
+
+/* SAME HEADING STRUCTURE */
+
+.pending-section summary,
+.completed-section summary,
+.theatre-watchlist-section summary,
+.theatre-missed-section summary,
+.watched-theatre-section summary {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 50px;
+    gap: 15px;
+    padding: 10px 0;
+    list-style: none;
+    cursor: pointer;
+    color: var(--blue);
+    font-size: 20px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+/* REMOVE DEFAULT DETAILS MARKER */
+
+.pending-section summary::-webkit-details-marker,
+.completed-section summary::-webkit-details-marker,
+.theatre-watchlist-section summary::-webkit-details-marker,
+.theatre-missed-section summary::-webkit-details-marker,
+.watched-theatre-section summary::-webkit-details-marker {
+    display: none;
+}
+
+/* SAME ICON POSITION */
+
+.pending-section .list-icon,
+.completed-section .list-icon,
+.theatre-watchlist-section .list-icon,
+.theatre-missed-section .list-icon,
+.watched-theatre-section .list-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* SAME TITLE ALIGNMENT */
+
+.pending-section summary span:nth-child(2),
+.completed-section summary span:nth-child(2),
+.theatre-watchlist-section summary span:nth-child(2),
+.theatre-missed-section summary span:nth-child(2),
+.watched-theatre-section summary span:nth-child(2) {
+    display: inline-block;
+    text-align: left;
+}
+
+/* SAME CAPTION POSITION */
+
+.pending-section .list-caption,
+.completed-section .list-caption,
+.theatre-watchlist-section .list-caption,
+.theatre-missed-section .list-caption,
+.watched-theatre-section .list-caption {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* SAME DROPDOWN ARROW POSITION */
+
+.pending-section .dropdown-arrow,
+.completed-section .dropdown-arrow,
+.theatre-watchlist-section .dropdown-arrow,
+.theatre-missed-section .dropdown-arrow,
+.watched-theatre-section .dropdown-arrow {
+    display: inline-block;
+    width: 25px;
+    min-width: 25px;
+    text-align: center;
+    color: var(--blue);
+    font-size: 15px;
+    margin-left: 5px;
+}
+
+/* SAME CONTENT SPACING */
+
+.pending-section ul,
+.completed-section ul,
+.theatre-watchlist-section ul,
+.theatre-missed-section ul,
+.watched-theatre-section ul {
+    width: 100%;
+    margin-top: 20px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* SAME MOVIE ITEM STYLE */
+
+.pending-section ul li,
+.completed-section ul li,
+.theatre-watchlist-section ul li,
+.theatre-missed-section ul li,
+.watched-theatre-section ul li {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    padding: 20px;
+    background: var(--light-blue);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+}
+
+/* MOBILE ALIGNMENT */
+
+@media (max-width: 650px) {
+
+    .pending-section,
+    .completed-section,
+    .theatre-watchlist-section,
+    .theatre-missed-section,
+    .watched-theatre-section {
+        padding: 18px;
+        margin: 20px 0;
+    }
+
+    .pending-section summary,
+    .completed-section summary,
+    .theatre-watchlist-section summary,
+    .theatre-missed-section summary,
+    .watched-theatre-section summary {
+        gap: 10px;
+        font-size: 16px;
+        flex-wrap: wrap;
+    }
+
+    .pending-section .list-caption,
+    .completed-section .list-caption,
+    .theatre-watchlist-section .list-caption,
+    .theatre-missed-section .list-caption,
+    .watched-theatre-section .list-caption {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}/* MOVIEVAULT - ALL DROPDOWNS SAME ALIGNMENT */
+
+.pending-section summary,
+.completed-section summary,
+.theatre-watchlist-section summary,
+.theatre-missed-section summary,
+.watched-theatre-section summary {
+    display: grid !important;
+    grid-template-columns: 38px minmax(220px, 1fr) 220px 25px;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue);
+    list-style: none;
+    cursor: pointer;
+}
+
+.pending-section summary::after,
+.completed-section summary::after,
+.theatre-watchlist-section summary::after,
+.theatre-missed-section summary::after,
+.watched-theatre-section summary::after {
+    content: none !important;
+    display: none !important;
+}
+
+.pending-section .list-caption,
+.completed-section .list-caption,
+.theatre-watchlist-section .list-caption,
+.theatre-missed-section .list-caption,
+.watched-theatre-section .list-caption {
+    width: 220px;
+    margin: 0 !important;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.pending-section .dropdown-arrow,
+.completed-section .dropdown-arrow,
+.theatre-watchlist-section .dropdown-arrow,
+.theatre-missed-section .dropdown-arrow,
+.watched-theatre-section .dropdown-arrow {
+    width: 25px;
+    margin: 0 !important;
+    text-align: center;
+    font-size: 16px;
+    color: var(--blue);
+}
+
+@media (max-width: 750px) {
+    .pending-section summary,
+    .completed-section summary,
+    .theatre-watchlist-section summary,
+    .theatre-missed-section summary,
+    .watched-theatre-section summary {
+        grid-template-columns: 35px 1fr 25px;
+        gap: 10px;
+        font-size: 16px;
+    }
+
+    .pending-section .list-caption,
+    .completed-section .list-caption,
+    .theatre-watchlist-section .list-caption,
+    .theatre-missed-section .list-caption,
+    .watched-theatre-section .list-caption {
+        display: none;
+    }
+}
+/* =========================================
+   MOVIEVAULT - CREATIVE CINEMA TICKET THEME
+========================================= */
+
+:root {
+    --blue: #102b50;
+    --dark-blue: #071a33;
+    --light-blue: #eaf1fa;
+    --cream: #fff7e8;
+    --white: #ffffff;
+    --text: #20344e;
+    --muted: #6d7b8d;
+    --border: #d8c49b;
+    --gold: #f2bd55;
+}
+
+/* MAIN PAGE */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #102b50, #071a33);
+    color: var(--text);
+    margin: 0;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1250px;
+    width: 94%;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    padding: 45px 20px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #071a33, #183d68);
+    border-bottom: 4px solid var(--gold);
+    border-radius: 0 0 25px 25px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.header h1 span {
+    color: var(--gold);
+}
+
+.header h3 {
+    font-size: 22px;
+    color: #f8e8c7;
+}
+
+.header p {
+    color: #d5dfec;
+    font-size: 15px;
+}
+
+/* GENERAL SECTION CARDS */
+
+section {
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    margin: 25px 0;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+/* SECTION HEADINGS */
+
+section h2 {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+/* SEARCH AND FILTER */
+
+.discovery-section {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.search-section,
+.genre-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* INPUTS AND SELECTS */
+
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border: 1px solid #c7d2e0;
+    border-radius: 10px;
+    background: white;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--blue);
+}
+
+/* BUTTONS */
+
+button {
+    padding: 13px 22px;
+    background: var(--blue);
+    color: white;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4776;
+}
+
+/* ADD MOVIE FORM */
+
+.add-movie-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.add-movie-form input,
+.add-movie-form select {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* SUMMARY CARDS */
+
+.summary {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.summary .card {
+    flex: 1;
+    min-width: 250px;
+    background: linear-gradient(135deg, #102b50, #1c4775);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 25px;
+    color: white;
+}
+
+.summary .card h2 {
+    color: var(--gold);
+    font-size: 40px;
+}
+
+.summary .card p {
+    color: white;
+}
+
+.summary .card small {
+    color: #d5dfec;
+}
+
+/* =========================================
+   ALL FIVE DROPDOWN CARDS
+========================================= */
+
+.pending-section,
+.completed-section,
+.theatre-watchlist-section,
+.theatre-missed-section,
+.watched-theatre-section {
+    background: var(--cream);
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    padding: 25px 30px;
+    margin: 25px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* DROPDOWN HEADINGS */
+
+.pending-section summary,
+.completed-section summary,
+.theatre-watchlist-section summary,
+.theatre-missed-section summary,
+.watched-theatre-section summary {
+    display: grid !important;
+    grid-template-columns: 40px minmax(200px, 1fr) 220px 30px;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 55px;
+    padding: 10px 0;
+    color: var(--blue);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+/* REMOVE DEFAULT ARROW */
+
+.pending-section summary::-webkit-details-marker,
+.completed-section summary::-webkit-details-marker,
+.theatre-watchlist-section summary::-webkit-details-marker,
+.theatre-missed-section summary::-webkit-details-marker,
+.watched-theatre-section summary::-webkit-details-marker {
+    display: none;
+}
+
+/* ICONS */
+
+.pending-section .list-icon,
+.completed-section .list-icon,
+.theatre-watchlist-section .list-icon,
+.theatre-missed-section .list-icon,
+.watched-theatre-section .list-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--blue);
+    color: var(--gold);
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+/* DROPDOWN CAPTIONS */
+
+.pending-section .list-caption,
+.completed-section .list-caption,
+.theatre-watchlist-section .list-caption,
+.theatre-missed-section .list-caption,
+.watched-theatre-section .list-caption {
+    width: 220px;
+    margin: 0 !important;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+/* DROPDOWN ARROWS */
+
+.pending-section .dropdown-arrow,
+.completed-section .dropdown-arrow,
+.theatre-watchlist-section .dropdown-arrow,
+.theatre-missed-section .dropdown-arrow,
+.watched-theatre-section .dropdown-arrow {
+    text-align: center;
+    color: var(--blue);
+    font-size: 17px;
+}
+
+/* MOVIE ITEMS */
+
+.pending-section ul,
+.completed-section ul,
+.theatre-watchlist-section ul,
+.theatre-missed-section ul,
+.watched-theatre-section ul {
+    padding: 0;
+    margin-top: 22px;
+}
+
+.pending-section ul li,
+.completed-section ul li,
+.theatre-watchlist-section ul li,
+.theatre-missed-section ul li,
+.watched-theatre-section ul li {
+    background: var(--light-blue);
+    border: 1px solid #c9d7e8;
+    border-left: 5px solid var(--blue);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+/* BIG SCREEN REMINDER */
+
+.theatre-section {
+    background: linear-gradient(135deg, #fff7e8, #f5ead4);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.theatre-header {
+    margin-bottom: 25px;
+}
+
+.theatre-label > span {
+    color: #9b7128;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.theatre-label h2 {
+    color: var(--blue);
+    font-size: 28px;
+}
+
+.theatre-label p {
+    color: var(--muted);
+}
+
+.theatre-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.theatre-form input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: var(--dark-blue);
+    color: white;
+    border-top: 3px solid var(--gold);
+    border-radius: 18px 18px 0 0;
+}
+
+.footer h2 {
+    color: var(--gold);
+}
+
+.footer p {
+    color: #d5dfec;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .header h1 {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .pending-section,
+    .completed-section,
+    .theatre-watchlist-section,
+    .theatre-missed-section,
+    .watched-theatre-section {
+        padding: 18px;
+    }
+
+    .pending-section summary,
+    .completed-section summary,
+    .theatre-watchlist-section summary,
+    .theatre-missed-section summary,
+    .watched-theatre-section summary {
+        grid-template-columns: 35px 1fr 25px;
+        gap: 10px;
+        font-size: 16px;
+    }
+
+    .pending-section .list-caption,
+    .completed-section .list-caption,
+    .theatre-watchlist-section .list-caption,
+    .theatre-missed-section .list-caption,
+    .watched-theatre-section .list-caption {
+        display: none;
+    }
+
+    .add-movie-form,
+    .theatre-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-movie-form input,
+    .add-movie-form select,
+    .theatre-form input {
+        width: 100%;
+    }
+}
+.movievault-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fff7e8;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.movie-icon {
+    font-size: 42px;
+    filter: drop-shadow(0 0 6px #f2bd55);
+}
+
+.movie-text span {
+    color: #f2bd55;
+}
+
+@media (max-width: 600px) {
+    .movievault-title {
+        font-size: 30px;
+    }
+
+    .movie-icon {
+        font-size: 32px;
+    }
+}
+/* MovieVault Summary Cards - Soft Cinematic Background */
+
+.summary-card {
+    background: #e6edf6 !important;
+    color: #102b50 !important;
+    border: 1px solid #c5d4e8;
+}
+
+.summary-card h3 {
+    color: #102b50 !important;
+}
+
+.summary-card p {
+    color: #526780 !important;
+}
+.header-subtitle {
+    display: block !important;
+    color: #c5d4e8 !important;
+    font-size: 13px !important;
+    letter-spacing: 3px;
+    margin: 12px 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.header-tagline {
+    display: block !important;
+    color: #fff7e8 !important;
+    font-size: 20px !important;
+    margin: 15px 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.header-tagline span {
+    color: #f2bd55 !important;
+}
+.movievault-header {
+    text-align: center !important;
+}
+
+.header-subtitle,
+.header-tagline {
+    width: 100%;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+/* =====================================
+   MOVIEVAULT - PREMIUM BORDER FOR ALL LAYOUTS
+===================================== */
+
+section,
+.summary .card,
+.footer {
+    border: 1px solid #c8d8e8 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 20px rgba(16, 40, 68, 0.12) !important;
+}
+
+/* Elegant inner movie cards */
+
+ul li {
+    border: 1px solid #c8d8e8 !important;
+    border-left: 4px solid #183b66 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 3px 10px rgba(16, 40, 68, 0.07) !important;
+}
+
+/* Keep the layout spacing clean */
+
+section {
+    margin-bottom: 28px;
+}
+
+/* Consistent card appearance */
+
+.summary .card {
+    background: #f7faff !important;
+}
+
+/* Remove movement effects */
+
+section,
+.summary .card,
+ul li {
+    transform: none !important;
+    animation: none !important;
+}
+/* MOVIEVAULT - SAME FONT FOR ALL TEXT */
+
+*,
+*::before,
+*::after {
+    font-family: 'Poppins', sans-serif !important;
+}

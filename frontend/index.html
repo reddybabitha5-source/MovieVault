@@ -1,290 +1,406 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieVault | Login</title>
 
-    <title>MovieVault | My Personal Movie Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-    <link rel="stylesheet" href="style.css">
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #050b1d, #101d3c, #050b1d);
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            width: 850px;
+            max-width: 100%;
+            display: flex;
+            background: #0b142b;
+            border: 1px solid #26385f;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .left-side {
+            width: 40%;
+            padding: 50px 30px;
+            background: #08132d;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .logo span {
+            color: #ffc107;
+        }
+
+        .tagline {
+            color: #c4cce0;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .movie-icon {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        .left-side h3 {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        .left-side p {
+            color: #c4cce0;
+            line-height: 1.6;
+        }
+
+        .right-side {
+            width: 60%;
+            padding: 45px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tabs button {
+            width: 50%;
+            padding: 13px;
+            border: 1px solid #26385f;
+            border-radius: 10px;
+            background: #14213d;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .tabs button.active {
+            background: #ffc107;
+            color: #10172a;
+            font-weight: bold;
+            border-color: #ffc107;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab6d1;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d9e0f0;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #101d38;
+            border: 1px solid #34466d;
+            border-radius: 9px;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #ffc107;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: #ffc107;
+            color: #10172a;
+            border: none;
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #ffda50;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #aab6d1;
+            font-size: 14px;
+        }
+
+        .switch-text span {
+            color: #ffc107;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            color: #ffc107;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-side,
+            .right-side {
+                width: 100%;
+            }
+
+            .left-side {
+                padding: 30px 20px;
+            }
+
+            .movie-icon {
+                font-size: 45px;
+            }
+
+            .right-side {
+                padding: 30px 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <div class="container">
 
-       <!-- HEADER -->
-<header class="movievault-header">
+        <div class="left-side">
+            <div class="movie-icon">🎬</div>
 
-    <h1 class="movievault-title">
-        🎬 <span>Movie<span class="gold-text">Vault</span></span>
-    </h1>
+            <div class="logo">
+                Movie<span>Vault</span>
+            </div>
 
-    <p class="header-subtitle">MY MOVIE COLLECTION</p>
+            <p class="tagline">Save Now. Watch Later.</p>
 
-    <p class="header-tagline">
-        Save Now <span>Watch Later</span>
-    </p>
+            <h3>Your Movie Universe</h3>
+<p>
+Your Movies,Your World 🌎🎬
+<br>
+Your Next Movie Awaits 🍿✨
+<br>
+One Vault,Endless Movies 🎥🌟
+<br>
+</p>
+        </div>
 
-</header>
+        <div class="right-side">
 
-        <!-- SEARCH AND GENRE FILTER -->
-        <section class="discovery-section">
+            <div class="tabs">
+                <button id="loginTab" class="active"
+                    onclick="showLogin()">Login</button>
 
-            <div class="search-section">
-                <h2>⌕ Search Movies</h2>
+                <button id="registerTab"
+                    onclick="showRegister()">Register</button>
+            </div>
 
-                <input
-                    type="text"
-                    id="searchMovie"
-                    placeholder="Search your movie collection..."
-                    oninput="searchMovies()"
-                >
+            <form id="loginForm">
+                <h2>Welcome Back!</h2>
 
-                <p id="noResults" style="display: none;">
-                    Result Not Found
+                <p class="subtitle">
+                    Login to continue your MovieVault journey 🍿
                 </p>
-            </div>
 
-            <div class="genre-section">
-                <h2>▤ Filter by Genre</h2>
-
-                <select id="genreFilter" onchange="filterByGenre()">
-                    <option value="All">All Genres</option>
-                    <option value="Action">Action</option>
-                    <option value="Comedy">Comedy</option>
-                    <option value="Romance">Romance</option>
-                    <option value="Horror">Horror</option>
-                    <option value="Drama">Drama</option>
-                    <option value="Thriller">Thriller</option>
-                    <option value="Crime">Crime</option>
-                </select>
-            </div>
-
-        </section>
-
-
-        <!-- ADD MOVIE SECTION -->
-        <section class="add-section">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Add Your Movie</h2>
-                    <p>Another story worth remembering.</p>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail"
+                        placeholder="Enter your email" required>
                 </div>
-            </div>
 
-            <div class="add-movie-form">
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword"
+                        placeholder="Enter your password" required>
+                </div>
 
-                <input
-                    type="text"
-                    id="movieName"
-                    placeholder="Enter movie name"
-                >
-
-                <select id="genre">
-                    <option value="">Select genre</option>
-                    <option value="Action">Action</option>
-                    <option value="Comedy">Comedy</option>
-                    <option value="Romance">Romance</option>
-                    <option value="Horror">Horror</option>
-                    <option value="Drama">Drama</option>
-                    <option value="Thriller">Thriller</option>
-                    <option value="Crime">Crime</option>
-                </select>
-
-                <button type="button" onclick="addMovie()">
-                    + Add Movie
+                <button type="submit" class="submit-btn">
+                    Login →
                 </button>
 
-            </div>
+                <p class="switch-text">
+                    New here?
+                    <span onclick="showRegister()">Create Account</span>
+                </p>
+            </form>
 
-        </section>
+            <form id="registerForm" style="display: none;">
+                <h2>Create Account</h2>
 
+                <p class="subtitle">
+                    Start your personal movie collection 🎥
+                </p>
 
-        <!-- MOVIE SUMMARY -->
-        <section class="summary">
-
-            <div class="card pending">
-                <div class="ticket-stub">
-                    <span>MY</span>
-                    <span>WATCHLIST</span>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="registerEmail"
+                        placeholder="Enter your email" required>
                 </div>
 
-                <div class="ticket-info">
-                    <h2 id="pendingCount">0</h2>
-                    <p>Watch Later</p>
-                    <small>Stories waiting to be watched</small>
+                <div class="input-group">
+                    <label>Create Password</label>
+                    <input type="password" id="registerPassword"
+                        placeholder="Create a password"
+                        minlength="8" required>
                 </div>
 
-                <div class="ticket-symbol"></div>
-            </div>
-
-            <div class="card completed">
-                <div class="ticket-stub">
-                    <span>MY</span>
-                    <span>COLLECTION</span>
-                </div>
-
-                <div class="ticket-info">
-                    <h2 id="completedCount">0</h2>
-                    <p>Watched</p>
-                    <small>Stories already experienced</small>
-                </div>
-
-                <div class="ticket-symbol"></div>
-            </div>
-
-        </section>
-
-
-        <!-- PENDING MOVIES -->
-        <section class="movie-section pending-section">
-
-            <details>
-                <summary>
-                    <span class="list-icon">🎬</span>
-                    <span>Pending Movies</span>
-                    <span class="list-caption">YOUR WATCHLIST</span>
-                    <span class="dropdown-arrow">▼</span>
-                </summary>
-
-                <ul id="pendingList"></ul>
-            </details>
-
-        </section>
-
-
-        <!-- COMPLETED MOVIES -->
-        <section class="movie-section completed-section">
-
-            <details>
-                <summary>
-                    <span class="list-icon">✓</span>
-                    <span>Completed Movies</span>
-                    <span class="list-caption">YOUR COLLECTION</span>
-                    <span class="dropdown-arrow">▼</span>
-                </summary>
-
-                <ul id="completedList"></ul>
-            </details>
-
-        </section>
-
-        <!-- ================================= -->
-        <!-- THE BIG SCREEN - REMINDER FORM    -->
-        <!-- ================================= -->
-
-        <section class="theatre-section">
-
-            <div class="theatre-header">
-                <div class="theatre-label">
-                    <span>THE BIG SCREEN</span>
-                    <h2>🎟️ Theatre - Remember to Go</h2>
-                    <p>Some movies deserve the cinema experience.</p>
-                </div>
-            </div>
-
-            <div class="theatre-form">
-
-                <input
-                    type="text"
-                    id="theatreMovieName"
-                    placeholder="Enter movie name"
-                >
-
-                <input
-                    type="date"
-                    id="plannedDate"
-                >
-
-                <button type="button" onclick="addTheatreMovie()">
-                    + Remember to Go
+                <button type="submit" class="submit-btn">
+                    Register →
                 </button>
 
-            </div>
+                <p class="switch-text">
+                    Already have an account?
+                    <span onclick="showLogin()">Login</span>
+                </p>
+            </form>
 
-        </section>
+            <p id="message" class="message"></p>
 
-
-        <!-- ================================= -->
-        <!-- MOVIES TO WATCH IN THEATRE        -->
-        <!-- INDEPENDENT SECTION               -->
-        <!-- ================================= -->
-
-        <section class="theatre-watchlist-section">
-
-            <details>
-                <summary>
-                    <span class="list-icon">🎬</span>
-                    <span>Movies to Watch in Theatre</span>
-                    <span class="list-caption">YOUR THEATRE WATCHLIST</span>
-                    <span class="dropdown-arrow">▼</span>
-                </summary>
-
-                <ul id="theatreList"></ul>
-            </details>
-
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- THEATRE MISSED MOVIES              -->
-        <!-- INDEPENDENT SECTION                -->
-        <!-- ================================= -->
-
-        <section class="theatre-missed-section">
-
-            <details>
-                <summary>
-                    <span class="list-icon">!</span>
-                    <span>Theatre Missed Movies</span>
-                    <span class="list-caption">MISSED AT THE CINEMA</span>
-                    <span class="dropdown-arrow">▼</span>
-                </summary>
-
-                <ul id="missedTheatreList"></ul>
-            </details>
-
-        </section>
-
-
-        <!-- ================================= -->
-        <!-- WATCHED IN THEATRE                 -->
-        <!-- INDEPENDENT SECTION                -->
-        <!-- ================================= -->
-
-        <section class="watched-theatre-section">
-
-            <details>
-                <summary>
-                    <span class="list-icon">✓</span>
-                    <span>Watched in Theatre</span>
-                    <span class="list-caption">YOUR CINEMA COLLECTION</span>
-                    <span class="dropdown-arrow">▼</span>
-                </summary>
-
-                <ul id="watchedTheatreList"></ul>
-            </details>
-
-        </section>
-
-
-        <!-- FOOTER -->
-        <footer class="footer">
-            <h1 class="movievault-title">
-    <span class="movie-icon">🎬</span>
-    <span class="movie-text">Movie<span>Vault</span></span>
-</h1>
-            <p>My Personal Movie Collection © 2026</p>
-        </footer>
-
+        </div>
     </div>
 
+    
+<script>
+    const API_URL = "https://movievault-backend-rf2y.onrender.com";
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+    // SHOW LOGIN FORM
+    function showLogin() {
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
 
+        document.getElementById("loginTab").classList.add("active");
+        document.getElementById("registerTab").classList.remove("active");
+
+        document.getElementById("message").textContent = "";
+    }
+
+    // SHOW REGISTER FORM
+    function showRegister() {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+
+        document.getElementById("registerTab").classList.add("active");
+        document.getElementById("loginTab").classList.remove("active");
+
+        document.getElementById("message").textContent = "";
+    }
+
+    // REGISTER USER
+    document.getElementById("registerForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
+
+        const message = document.getElementById("message");
+
+        try {
+            const response = await fetch(API_URL + "/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                message.textContent = "Registration successful! Please login.";
+                showLogin();
+                message.textContent = "Registration successful! Please login.";
+            } else {
+                message.textContent = result.error;
+            }
+
+        } catch (error) {
+            message.textContent = "Cannot connect to backend. Start Flask first.";
+        }
+    });
+
+    // LOGIN USER
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        const message = document.getElementById("message");
+
+        try {
+            const response = await fetch(API_URL + "/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem("user_id", result.user_id);
+                localStorage.setItem("user_email", result.email);
+                localStorage.setItem("access_token", result.access_token);
+
+window.location.href = "dashboard.html";
+            } else {
+                message.textContent = result.error;
+            }
+
+        } catch (error) {
+            message.textContent = "Cannot connect to backend. Start Flask first.";
+        }
+    });
+</script>
 </body>
 </html>

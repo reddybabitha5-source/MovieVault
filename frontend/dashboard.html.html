@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieVault | My Personal Movie Collection</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+       <!-- HEADER -->
+<header class="movievault-header">
+
+    <h1 class="movievault-title">
+        🎬 <span>Movie<span class="gold-text">Vault</span></span>
+    </h1>
+
+    <p class="header-subtitle">MY MOVIE COLLECTION</p>
+
+    <p class="header-tagline">
+        Save Now <span>Watch Later</span>
+    </p>
+
+</header>
+
+        <!-- SEARCH AND GENRE FILTER -->
+        <section class="discovery-section">
+
+            <div class="search-section">
+                <h2>⌕ Search Movies</h2>
+
+                <input
+                    type="text"
+                    id="searchMovie"
+                    placeholder="Search your movie collection..."
+                    oninput="searchMovies()"
+                >
+
+                <p id="noResults" style="display: none;">
+                    Result Not Found
+                </p>
+            </div>
+
+            <div class="genre-section">
+                <h2>▤ Filter by Genre</h2>
+
+                <select id="genreFilter" onchange="filterByGenre()">
+                    <option value="All">All Genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Crime">Crime</option>
+                </select>
+            </div>
+
+        </section>
+
+
+        <!-- ADD MOVIE SECTION -->
+        <section class="add-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Add Your Movie</h2>
+                    <p>Another story worth remembering.</p>
+                </div>
+            </div>
+
+            <div class="add-movie-form">
+
+                <input
+                    type="text"
+                    id="movieName"
+                    placeholder="Enter movie name"
+                >
+
+                <select id="genre">
+                    <option value="">Select genre</option>
+                    <option value="Action">Action</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Crime">Crime</option>
+                </select>
+
+                <button type="button" onclick="addMovie()">
+                    + Add Movie
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOVIE SUMMARY -->
+        <section class="summary">
+
+            <div class="card pending">
+                <div class="ticket-stub">
+                    <span>MY</span>
+                    <span>WATCHLIST</span>
+                </div>
+
+                <div class="ticket-info">
+                    <h2 id="pendingCount">0</h2>
+                    <p>Watch Later</p>
+                    <small>Stories waiting to be watched</small>
+                </div>
+
+                <div class="ticket-symbol"></div>
+            </div>
+
+            <div class="card completed">
+                <div class="ticket-stub">
+                    <span>MY</span>
+                    <span>COLLECTION</span>
+                </div>
+
+                <div class="ticket-info">
+                    <h2 id="completedCount">0</h2>
+                    <p>Watched</p>
+                    <small>Stories already experienced</small>
+                </div>
+
+                <div class="ticket-symbol"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PENDING MOVIES -->
+        <section class="movie-section pending-section">
+
+            <details>
+                <summary>
+                    <span class="list-icon">🎬</span>
+                    <span>Pending Movies</span>
+                    <span class="list-caption">YOUR WATCHLIST</span>
+                    <span class="dropdown-arrow">▼</span>
+                </summary>
+
+                <ul id="pendingList"></ul>
+            </details>
+
+        </section>
+
+
+        <!-- COMPLETED MOVIES -->
+        <section class="movie-section completed-section">
+
+            <details>
+                <summary>
+                    <span class="list-icon">✓</span>
+                    <span>Completed Movies</span>
+                    <span class="list-caption">YOUR COLLECTION</span>
+                    <span class="dropdown-arrow">▼</span>
+                </summary>
+
+                <ul id="completedList"></ul>
+            </details>
+
+        </section>
+
+        <!-- ================================= -->
+        <!-- THE BIG SCREEN - REMINDER FORM    -->
+        <!-- ================================= -->
+
+        <section class="theatre-section">
+
+            <div class="theatre-header">
+                <div class="theatre-label">
+                    <span>THE BIG SCREEN</span>
+                    <h2>🎟️ Theatre - Remember to Go</h2>
+                    <p>Some movies deserve the cinema experience.</p>
+                </div>
+            </div>
+
+            <div class="theatre-form">
+
+                <input
+                    type="text"
+                    id="theatreMovieName"
+                    placeholder="Enter movie name"
+                >
+
+                <input
+                    type="date"
+                    id="plannedDate"
+                >
+
+                <button type="button" onclick="addTheatreMovie()">
+                    + Remember to Go
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- MOVIES TO WATCH IN THEATRE        -->
+        <!-- INDEPENDENT SECTION               -->
+        <!-- ================================= -->
+
+        <section class="theatre-watchlist-section">
+
+            <details>
+                <summary>
+                    <span class="list-icon">🎬</span>
+                    <span>Movies to Watch in Theatre</span>
+                    <span class="list-caption">YOUR THEATRE WATCHLIST</span>
+                    <span class="dropdown-arrow">▼</span>
+                </summary>
+
+                <ul id="theatreList"></ul>
+            </details>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- THEATRE MISSED MOVIES              -->
+        <!-- INDEPENDENT SECTION                -->
+        <!-- ================================= -->
+
+        <section class="theatre-missed-section">
+
+            <details>
+                <summary>
+                    <span class="list-icon">!</span>
+                    <span>Theatre Missed Movies</span>
+                    <span class="list-caption">MISSED AT THE CINEMA</span>
+                    <span class="dropdown-arrow">▼</span>
+                </summary>
+
+                <ul id="missedTheatreList"></ul>
+            </details>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- WATCHED IN THEATRE                 -->
+        <!-- INDEPENDENT SECTION                -->
+        <!-- ================================= -->
+
+        <section class="watched-theatre-section">
+
+            <details>
+                <summary>
+                    <span class="list-icon">✓</span>
+                    <span>Watched in Theatre</span>
+                    <span class="list-caption">YOUR CINEMA COLLECTION</span>
+                    <span class="dropdown-arrow">▼</span>
+                </summary>
+
+                <ul id="watchedTheatreList"></ul>
+            </details>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <h1 class="movievault-title">
+    <span class="movie-icon">🎬</span>
+    <span class="movie-text">Movie<span>Vault</span></span>
+</h1>
+            <p>My Personal Movie Collection © 2026</p>
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+    if (!localStorage.getItem("access_token")) {
+        window.location.href = "index.html";
+    }
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
